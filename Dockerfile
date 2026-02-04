@@ -2,17 +2,17 @@ FROM n8nio/n8n:latest
 
 USER root
 
-# Instalar Python y dependencias gráficas
-RUN apk add --no-cache \
+# Instalar Python + dependencias
+RUN apt-get update && apt-get install -y \
     python3 \
-    py3-pip \
+    python3-pip \
     ffmpeg \
-    build-base \
-    jpeg-dev \
-    zlib-dev \
-    freetype-dev
+    build-essential \
+    libjpeg-dev \
+    zlib1g-dev \
+    libfreetype6-dev
 
-# Librerías Python para generar imágenes
-RUN pip3 install --break-system-packages Pillow requests
+# Instalar librerías Python
+RUN pip3 install Pillow requests
 
 USER node
