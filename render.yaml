@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: n8n-viraia
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: N8N_HOST
+        value: n8n-viraia.onrender.com
+      - key: WEBHOOK_URL
+        value: https://n8n-viraia.onrender.com
